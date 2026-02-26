@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0E0E11;
+  --surface: #1A1A22;
+  --accent-cyan: #00F5FF;
+  --accent-gold: #C9A227;
+  --accent-orange: #FF8C42;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: #E0E0E8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A32;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A44;
+}
+
+@layer components {
+
+  /* True Depth Glassmorphism panels */
+  .glass-panel {
+    background: rgba(26, 26, 34, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.01);
+    border-radius: 20px;
+  }
+
+  .glass-panel-deep {
+    background: rgba(14, 14, 17, 0.7);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Hover states with 0.4s smooth bezier curves */
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.03);
+    transform: translateY(-4px);
+  }
+
+  .card-hover-cyan:hover {
+    border-color: rgba(0, 245, 255, 0.3);
+    box-shadow: 0 12px 40px rgba(0, 245, 255, 0.15), 0 0 20px rgba(0, 245, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Typographic glows */
+  .text-glow-cyan {
+    text-shadow: 0 0 15px rgba(0, 245, 255, 0.5), 0 0 40px rgba(0, 245, 255, 0.2);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 15px rgba(201, 162, 39, 0.5), 0 0 30px rgba(201, 162, 39, 0.2);
+  }
+
+  .text-glow-orange {
+    text-shadow: 0 0 15px rgba(255, 140, 66, 0.5), 0 0 30px rgba(255, 140, 66, 0.2);
+  }
+
+  .heading-caps {
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+  }
+}
+
+/* Base glowing background overlay */
+.bg-ambient-glow {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(0, 245, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(201, 162, 39, 0.02) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(14, 14, 17, 1) 0%, var(--bg-base) 100%);
+}
+
+/* React Flow custom dark-tech styles */
+.react-flow__node {
+  border-radius: 16px !important;
+  border: none !important;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(0, 245, 255, 0.5) !important;
+  stroke-width: 2 !important;
+  filter: drop-shadow(0 0 5px rgba(0, 245, 255, 0.4));
+}
+
+.react-flow__connection-line {
+  stroke: rgba(0, 245, 255, 0.8) !important;
+}
+
+.react-flow__background {
+  background-color: var(--bg-base) !important;
+}
+
+.react-flow__controls button {
+  background: rgba(26, 26, 34, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: #E0E0E8 !important;
+  fill: #E0E0E8 !important;
+}
+
+.react-flow__minimap {
+  background: rgba(14, 14, 17, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 12px !important;
+}
